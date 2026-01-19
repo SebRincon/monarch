@@ -1,10 +1,15 @@
 import 'package:monarch_utils/log.dart';
 
-import '../builders/builder_helper.dart';
 import 'active_theme.dart';
 import 'project_data.dart';
 import 'standard_themes.dart';
 import 'channel_methods_sender.dart';
+
+const _monarchWarningBegin =
+    '══╡ MONARCH WARNING ╞═══════════════════════════════════════════════════════════════════════════════';
+
+const _monarchWarningEnd =
+    '════════════════════════════════════════════════════════════════════════════════════════════════════';
 
 class ProjectDataManager with Log {
   ProjectData? _data;
@@ -35,9 +40,9 @@ class ProjectDataManager with Log {
       metaStories.storiesMap.removeWhere((storyName, storyFunction) {
         if (storyFunction == null) {
           _validationMessages.add('''
-$monarchWarningBegin
+$_monarchWarningBegin
 Function `$storyName` is not of a story function of type `Widget Function()`. It will be ignored.
-$monarchWarningEnd
+$_monarchWarningEnd
 ''');
           metaStories.storiesNames
               .removeWhere((element) => element == storyName);
@@ -57,16 +62,16 @@ $monarchWarningEnd
     for (var item in metaLocalizationList) {
       if (item.delegate == null) {
         _validationMessages.add('''
-$monarchWarningBegin
+$_monarchWarningBegin
 Type of `${item.delegateClassName}` doesn't extend `LocalizationsDelegate<T>`. It will be ignored.
-$monarchWarningEnd
+$_monarchWarningEnd
 ''');
       } else if (item.locales.isEmpty) {
         _validationMessages.add('''
-$monarchWarningBegin
+$_monarchWarningBegin
 `@MonarchLocalizations` annotation on `${item.delegateClassName}` doesn't declare any locales. It will 
 be ignored.
-$monarchWarningEnd
+$_monarchWarningEnd
 ''');
       } else {
         log.fine(
@@ -83,9 +88,9 @@ $monarchWarningEnd
     for (var item in metaThemeList) {
       if (item.theme == null) {
         _validationMessages.add('''
-$monarchWarningBegin
+$_monarchWarningBegin
 Theme `${item.name}` is not of type `ThemeData`. It will be ignored.
-$monarchWarningEnd
+$_monarchWarningEnd
 ''');
       } else {
         log.fine('Valid theme found: ${item.name}');
